@@ -1,0 +1,17 @@
+{
+	"Name": "Cinnamon Applet Bridge",
+	"Description": "Registers a virtual device for the Cinnamon OpenDeck Applet",
+	"Author": "baile",
+	"Version": "1.0.0",
+	"CodePathLin": "bridge.py",
+	"Icon": "icon",
+	"Category": "Cinnamon",
+	"DeviceNamespace": "ci",
+	"SDKVersion": 2,
+	"OS": [
+		{
+			"Platform": "linux"
+		}
+	],
+	"Actions": []
+}

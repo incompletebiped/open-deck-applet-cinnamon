@@ -1,0 +1,8 @@
+{
+    "uuid": "opendeck-applet@baile",
+    "name": "OpenDeck Applet",
+    "description": "A customizable grid of quick-launch buttons with optional OpenDeck virtual device integration",
+    "icon": "view-grid-symbolic",
+    "max-instances": 1,
+    "version": "2.0"
+}

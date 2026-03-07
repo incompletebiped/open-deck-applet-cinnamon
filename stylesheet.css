@@ -1,0 +1,40 @@
+.opendeck-container {
+    padding: 24px;
+}
+
+.opendeck-button {
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: rgba(60, 63, 75, 0.95);
+    padding: 12px 8px;
+    transition-duration: 150ms;
+}
+
+.opendeck-button:hover,
+.opendeck-button:focus {
+    background-color: rgba(90, 93, 115, 0.95);
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.opendeck-button:active {
+    background-color: rgba(110, 113, 140, 0.95);
+    border-color: rgba(255, 255, 255, 0.4);
+}
+
+.opendeck-label {
+    font-size: 11pt;
+    font-weight: 500;
+    color: #e0e0e0;
+    margin-top: 8px;
+}
+
+.opendeck-icon {
+    margin-bottom: 2px;
+}
+
+.opendeck-button-empty {
+    border-radius: 10px;
+    border: 1px dashed rgba(255, 255, 255, 0.08);
+    background-color: rgba(40, 42, 50, 0.4);
+    padding: 12px 8px;
+}

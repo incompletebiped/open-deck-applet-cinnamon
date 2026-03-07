@@ -1,0 +1,149 @@
+{
+    "layout": {
+        "type": "layout",
+        "pages": ["page-general", "page-buttons", "page-opendeck"],
+        "page-general": {
+            "type": "page",
+            "title": "General",
+            "sections": ["section-grid", "section-appearance"]
+        },
+        "page-buttons": {
+            "type": "page",
+            "title": "Buttons (Standalone)",
+            "sections": ["section-buttons"]
+        },
+        "page-opendeck": {
+            "type": "page",
+            "title": "OpenDeck",
+            "sections": ["section-opendeck-toggle", "section-opendeck-connection", "section-opendeck-device"]
+        },
+        "section-grid": {
+            "type": "section",
+            "title": "Grid Layout",
+            "keys": ["grid-columns", "grid-rows"]
+        },
+        "section-appearance": {
+            "type": "section",
+            "title": "Appearance",
+            "keys": ["button-size", "icon-size", "panel-icon"]
+        },
+        "section-buttons": {
+            "type": "section",
+            "title": "Button Configuration (used in Standalone mode)",
+            "keys": ["buttons"]
+        },
+        "section-opendeck-toggle": {
+            "type": "section",
+            "title": "OpenDeck Integration",
+            "keys": ["opendeck-enabled", "opendeck-info"]
+        },
+        "section-opendeck-connection": {
+            "type": "section",
+            "title": "Connection",
+            "keys": ["opendeck-host", "opendeck-port"],
+            "dependency": "opendeck-enabled"
+        },
+        "section-opendeck-device": {
+            "type": "section",
+            "title": "Virtual Device",
+            "keys": ["opendeck-device-name"],
+            "dependency": "opendeck-enabled"
+        }
+    },
+    "grid-columns": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "description": "Columns",
+        "tooltip": "Number of columns in the button grid"
+    },
+    "grid-rows": {
+        "type": "spinbutton",
+        "default": 3,
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "description": "Rows",
+        "tooltip": "Number of rows in the button grid"
+    },
+    "button-size": {
+        "type": "spinbutton",
+        "default": 160,
+        "min": 40,
+        "max": 300,
+        "step": 10,
+        "units": "px",
+        "description": "Button size",
+        "tooltip": "Width and height of each button in pixels"
+    },
+    "icon-size": {
+        "type": "spinbutton",
+        "default": 64,
+        "min": 16,
+        "max": 128,
+        "step": 8,
+        "units": "px",
+        "description": "Icon size",
+        "tooltip": "Size of icons inside buttons"
+    },
+    "panel-icon": {
+        "type": "iconfilechooser",
+        "default": "view-grid-symbolic",
+        "description": "Panel icon",
+        "tooltip": "Icon shown in the Cinnamon panel"
+    },
+    "buttons": {
+        "type": "list",
+        "description": "Buttons fill the grid left-to-right, top-to-bottom. Add rows here to populate grid slots.",
+        "columns": [
+            {"id": "label", "title": "Label", "type": "string"},
+            {"id": "icon", "title": "Icon", "type": "icon"},
+            {"id": "command", "title": "Command", "type": "string"},
+            {"id": "type", "title": "Type", "type": "integer", "default": 0, "options": {"Application": 0, "Command": 1, "Keyboard Shortcut": 2}}
+        ],
+        "default": [
+            {"label": "Terminal", "icon": "utilities-terminal", "command": "gnome-terminal", "type": 0},
+            {"label": "Files", "icon": "system-file-manager", "command": "nemo", "type": 0},
+            {"label": "Firefox", "icon": "firefox", "command": "firefox", "type": 0},
+            {"label": "Screenshot", "icon": "camera-photo", "command": "gnome-screenshot -i", "type": 1},
+            {"label": "Calculator", "icon": "accessories-calculator", "command": "gnome-calculator", "type": 0},
+            {"label": "Text Editor", "icon": "accessories-text-editor", "command": "xed", "type": 0},
+            {"label": "Settings", "icon": "preferences-system", "command": "cinnamon-settings", "type": 0},
+            {"label": "Lock Screen", "icon": "system-lock-screen", "command": "cinnamon-screensaver-command -l", "type": 1},
+            {"label": "Mute Toggle", "icon": "audio-volume-muted", "command": "amixer -D pulse set Master toggle", "type": 1}
+        ]
+    },
+    "opendeck-enabled": {
+        "type": "switch",
+        "default": false,
+        "description": "Enable OpenDeck integration",
+        "tooltip": "Connect to a running OpenDeck instance as a virtual device. When enabled, button actions are controlled by OpenDeck instead of the Standalone button list."
+    },
+    "opendeck-info": {
+        "type": "label",
+        "description": "When enabled, this applet registers as a virtual device with OpenDeck. Configure actions in OpenDeck's UI — button presses here are forwarded to OpenDeck. Requires OpenDeck to be running."
+    },
+    "opendeck-host": {
+        "type": "entry",
+        "default": "127.0.0.1",
+        "description": "Host",
+        "tooltip": "OpenDeck WebSocket host (usually 127.0.0.1)"
+    },
+    "opendeck-port": {
+        "type": "spinbutton",
+        "default": 57200,
+        "min": 1024,
+        "max": 65535,
+        "step": 1,
+        "description": "Bridge port",
+        "tooltip": "Bridge plugin WebSocket port (default 57200)"
+    },
+    "opendeck-device-name": {
+        "type": "entry",
+        "default": "OpenDeck Applet",
+        "description": "Device name",
+        "tooltip": "Name shown in OpenDeck's device list"
+    }
+}
