@@ -1,5 +1,7 @@
 # OpenDeck Applet — Cinnamon Panel
 
+![OpenDeck Applet for Cinnamon: quick-launch buttons in the panel, or a virtual Stream Deck for OpenDeck](docs/media/cover.png)
+
 A customizable grid of quick-launch buttons for the Linux Mint Cinnamon desktop, with optional integration with [OpenDeck](https://github.com/nekename/OpenDeck) to act as a virtual Stream Deck device.
 
 ## Modes
